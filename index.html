@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Restaurant El Huanacaxtle - Deliciosos desayunos campiranos tradicionales en Culiacán, Sinaloa. Tortillas hechas a mano, café de olla y cocina de hornilla.">
+    <title>Restaurant El Huanacaxtle | Sabor Campirano en Culiacán</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet.js Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="main-header">
+        <div class="container navbar-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">El Huanacaxtle</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#menu" class="nav-link">Nuestro Menú</a></li>
+                    <li><a href="#historia" class="nav-link">Nuestra Historia</a></li>
+                    <li><a href="#contacto" class="nav-link">Reservaciones & Eventos</a></li>
+                    <li><a href="https://maps.app.goo.gl/MVD56pfiSuwYHbHWA" target="_blank" rel="noopener" class="nav-btn">Cómo Llegar 🗺️</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">✨ Tradición Sinaloense</span>
+                <h1 class="hero-title">El verdadero sabor <span>campirano</span> de nuestra tierra</h1>
+                <p class="hero-subtitle">Disfruta de desayunos tradicionales en un ambiente rústico y familiar, preparados a la leña con tortillas hechas a mano y café de olla.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn btn-primary">Explorar Menú</a>
+                    <a href="#contacto" class="btn btn-secondary">Reservas y Eventos</a>
+                </div>
+            </div>
+            
+            <div class="hero-features">
+                <div class="feature-badge">
+                    <span class="badge-icon">☕</span>
+                    <div class="badge-info">
+                        <h4>Café de Olla</h4>
+                        <p>Endulzado con piloncillo</p>
+                    </div>
+                </div>
+                <div class="feature-badge">
+                    <span class="badge-icon">🫓</span>
+                    <div class="badge-info">
+                        <h4>Tortillas a Mano</h4>
+                        <p>Hechas al momento</p>
+                    </div>
+                </div>
+                <div class="feature-badge">
+                    <span class="badge-icon">🔥</span>
+                    <div class="badge-info">
+                        <h4>Cocina de Leña</h4>
+                        <p>Sazón 100% de rancho</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / Intro Section -->
+    <section class="experience-section">
+        <div class="container">
+            <div class="grid grid-2-cols align-center">
+                <div class="experience-image-wrapper">
+                    <img src="images/breakfast.png" alt="Desayuno tradicional de El Huanacaxtle" class="experience-img rounded-img shadow-lg">
+                    <div class="experience-floating-card">
+                        <span class="card-large-text">7:00</span>
+                        <span class="card-sub-text">AM - Abrimos temprano todos los días</span>
+                    </div>
+                </div>
+                <div class="experience-text-content">
+                    <span class="section-badge">La Experiencia</span>
+                    <h2 class="section-title">Una mañana campestre te espera</h2>
+                    <p class="section-desc">En <strong>Restaurant El Huanacaxtle</strong> nos enorgullece conservar las recetas de rancho que tanto nos gustan. Te recibimos con una sonrisa y una cortesía de nuestros famosos <strong>totopos con salsa y requesón fresco</strong> mientras decides tu platillo.</p>
+                    
+                    <ul class="experience-list">
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <div>
+                                <strong>Menudo tradicional:</strong> Preparado a fuego lento todas las mañanas.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <div>
+                                <strong>Gorditas recién hechas:</strong> Rellenas de chicharrón, machaca o asientos.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <div>
+                                <strong>Ambiente campestre:</strong> Disfruta de la frescura del aire libre bajo el cobijo de árboles regionales.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="text-center max-w-600">
+                <span class="section-badge">Cocina Sinaloense</span>
+                <h2 class="section-title text-white">Prueba Nuestro Menú</h2>
+                <p class="section-desc text-muted">Cada platillo es preparado al instante utilizando ingredientes locales frescos de la más alta calidad.</p>
+            </div>
+            
+            <!-- Menu Tabs -->
+            <div class="menu-tabs-wrapper">
+                <div class="menu-tabs">
+                    <button class="tab-btn active" data-tab="especiales">Combinaciones Especiales</button>
+                    <button class="tab-btn" data-tab="desayunos">Desayunos del Rancho</button>
+                    <button class="tab-btn" data-tab="bebidas">Bebidas y Antojitos</button>
+                </div>
+            </div>
+            
+            <!-- Tab Contents -->
+            <div class="menu-grid-wrapper">
+                
+                <!-- Specials Tab -->
+                <div class="menu-grid active" id="tab-especiales">
+                    
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag special">La Especialidad</span>
+                            <span class="menu-price">$165</span>
+                        </div>
+                        <h3 class="menu-item-title">Huanacaxtle Mañanero</h3>
+                        <p class="menu-item-desc">Huevos al gusto acompañados de nopalitos tiernos en guiso, machaca sinaloense de res, frijoles refritos de la casa y queso fresco.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag popular">El Más Pedido</span>
+                            <span class="menu-price">$160</span>
+                        </div>
+                        <h3 class="menu-item-title">Huanacaxtle Sinaloense</h3>
+                        <p class="menu-item-desc">Ricas sopitas con huevo, chilorio tradicional casero, un tamal norteño de puerco, acompañado de frijoles y quesito fresco de la región.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">De la Hornilla</span>
+                            <span class="menu-price">$155</span>
+                        </div>
+                        <h3 class="menu-item-title">Huanacaxtle de la Hornilla</h3>
+                        <p class="menu-item-desc">Huevos al gusto bañados con chorizo de rancho, asientos de puerco doraditos, una rica salsa verde tatemada, frijoles y queso.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Tradición</span>
+                            <span class="menu-price">$155</span>
+                        </div>
+                        <h3 class="menu-item-title">Huanacaxtle del Corral</h3>
+                        <p class="menu-item-desc">Chicharrón crujiente en salsa (verde o roja), natas frescas de la ordeña del día, quesadillas en tortilla de maíz, frijoles y queso fresco.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Receta Única</span>
+                            <span class="menu-price">$150</span>
+                        </div>
+                        <h3 class="menu-item-title">Combinación Doña Olga</h3>
+                        <p class="menu-item-desc">Guiso especial de machaca con papas, huevo estrellado encima, nopalitos y frijoles refritos espolvoreados con queso seco.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Campirano</span>
+                            <span class="menu-price">$160</span>
+                        </div>
+                        <h3 class="menu-item-title">El Tejaban</h3>
+                        <p class="menu-item-desc">Carne asada a la leña, huevo estrellado, rajas de chile tatemado con crema, frijoles refritos y totopos hechos en casa.</p>
+                    </div>
+
+                </div>
+
+                <!-- Breakfast Tab -->
+                <div class="menu-grid" id="tab-desayunos">
+                    
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag traditional">Fin de Semana</span>
+                            <span class="menu-price">$130</span>
+                        </div>
+                        <h3 class="menu-item-title">Menudo Rojo Tradicional</h3>
+                        <p class="menu-item-desc">Caldo de panza sazonado con chiles secos, ajo y especias. Servido con cebolla picada, cilantro, chile de árbol y limón.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Casero</span>
+                            <span class="menu-price">$110</span>
+                        </div>
+                        <h3 class="menu-item-title">Colache de Calabacitas</h3>
+                        <p class="menu-item-desc">Típico guiso sinaloense de calabacitas picadas con maíz tierno, tomate, cebolla y queso derretido, acompañado con huevo estrellado.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Fresco</span>
+                            <span class="menu-price">$95</span>
+                        </div>
+                        <h3 class="menu-item-title">Gorditas Rellenas (3 pzas)</h3>
+                        <p class="menu-item-desc">Gorditas de maíz grueso hechas a mano en el comal, rellenas a elegir: chilorio, machaca guisada, asientos de puerco o frijol con queso.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Clásico</span>
+                            <span class="menu-price">$105</span>
+                        </div>
+                        <h3 class="menu-item-title">Chilaquiles de la Casa</h3>
+                        <p class="menu-item-desc">Totopos de maíz bañados en salsa roja o verde picante, gratinados con queso Chihuahua, crema, cebolla morada y frijoles al lado.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Sencillo y Rico</span>
+                            <span class="menu-price">$90</span>
+                        </div>
+                        <h3 class="menu-item-title">Huevos al Gusto</h3>
+                        <p class="menu-item-desc">Dos huevos preparados a tu elección: revueltos, estrellados, con chorizo, con jamón, a la mexicana o con tocino. Acompañados de frijoles.</p>
+                    </div>
+
+                </div>
+
+                <!-- Drinks Tab -->
+                <div class="menu-grid" id="tab-bebidas">
+                    
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag popular">Obligatorio</span>
+                            <span class="menu-price">$35</span>
+                        </div>
+                        <h3 class="menu-item-title">Café de Olla Tradicional</h3>
+                        <p class="menu-item-desc">Café de grano recién colado, cocido en olla de barro con piloncillo, canela entera y un toque especial de clavo de olor.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Especial</span>
+                            <span class="menu-price">$45</span>
+                        </div>
+                        <h3 class="menu-item-title">Requesón de la Casa (Orden)</h3>
+                        <p class="menu-item-desc">Requesón fresco hecho en el rancho por la mañana, servido con totopos crujientes y salsa picante casera.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Refrescante</span>
+                            <span class="menu-price">$40</span>
+                        </div>
+                        <h3 class="menu-item-title">Aguas Frescas Naturales</h3>
+                        <p class="menu-item-desc">Aguas elaboradas con frutas de temporada: Horchata cremosa, Jamaica refrescante, Tamarindo o Limón con chía.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Para Acompañar</span>
+                            <span class="menu-price">$35</span>
+                        </div>
+                        <h3 class="menu-item-title">Natas con Tortillas</h3>
+                        <p class="menu-item-desc">Natas de leche bronca recién extraída de la ordeña local, acompañadas con tortillas de maíz caliente hechas a mano.</p>
+                    </div>
+
+                    <div class="menu-card">
+                        <div class="menu-card-header">
+                            <span class="menu-tag">Clásico</span>
+                            <span class="menu-price">$30</span>
+                        </div>
+                        <h3 class="menu-item-title">Refrescos / Coca-Cola</h3>
+                        <p class="menu-item-desc">Variedad de refrescos embotellados servidos bien fríos con hielo y limón.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="historia" class="history-section">
+        <div class="container">
+            <div class="grid grid-2-cols align-center">
+                <div class="history-text-content">
+                    <span class="section-badge">Nuestra Esencia</span>
+                    <h2 class="section-title">El Gigante de Sombra y Tradición</h2>
+                    <p class="section-desc">Llamado así en honor al majestuoso e imponente árbol de <strong>Huanacaxtle</strong> (también conocido como oreja de elefante) que preside nuestro terreno, el restaurante nació con el sueño de ofrecer un refugio de sabor para los viajeros en la carretera.</p>
+                    <p class="section-desc">Aquí la cocina nunca descansa de forma artificial; el calor lo da la leña de encino y el aroma proviene del café tostado artesanalmente. Cada mañana preparamos la masa de maíz nixtamalizado para que disfrutes las tortillas infladitas y calientes directo del comal a tu plato.</p>
+                    <p class="section-desc">Un lugar ideal para los fines de semana familiares, donde los niños pueden correr libremente en el campo y los adultos disfrutar de la música norteña en vivo en un ambiente seguro y relajante.</p>
+                </div>
+                <div class="history-image-wrapper">
+                    <img src="images/kitchen.png" alt="Cocina de leña tradicional con tortillas de maíz" class="history-img rounded-img shadow-lg">
+                    <div class="history-floating-quote">
+                        <p class="quote-text">"La comida del campo sabe mejor porque se cocina con paciencia, leña y corazón."</p>
+                        <cite class="quote-author">— Doña Olga</cite>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Reservation Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <div class="text-center max-w-600">
+                <span class="section-badge">Visítanos o Planifica</span>
+                <h2 class="section-title">Ubicación y Eventos</h2>
+                <p class="section-desc">Nos encontramos sobre la carretera libre Culiacán - Guamúchil. ¿Tienes un evento especial? Contáctanos para cotizar desayunos grupales, bautizos o fiestas de rancho.</p>
+            </div>
+            
+            <div class="grid grid-2-cols mt-4">
+                <!-- Contact info & Map -->
+                <div class="contact-info-wrapper">
+                    <div class="contact-details-card">
+                        <div class="contact-info-item">
+                            <span class="info-icon">📍</span>
+                            <div class="info-text">
+                                <h3>Dirección</h3>
+                                <p>Carretera Culiacán - Guamúchil Kilómetro 12.5, CP 80020, Culiacán Rosales, Sinaloa, México.</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="info-icon">📞</span>
+                            <div class="info-text">
+                                <h3>Teléfono</h3>
+                                <p><a href="tel:+526677488585">+52 (667) 748 8585</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="info-icon">🕒</span>
+                            <div class="info-text">
+                                <h3>Horario de Servicio</h3>
+                                <p>Martes a Domingo de 7:00 AM a 1:00 PM</p>
+                                <span class="hours-note">Cerrado los Lunes</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Leaflet Interactive Map Container -->
+                    <div class="map-outer-container">
+                        <div id="leafletMap" class="map-element"></div>
+                        <div class="map-footer-link">
+                            <a href="https://maps.app.goo.gl/MVD56pfiSuwYHbHWA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Abrir en Google Maps ↗</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event Inquiry Form -->
+                <div class="form-container-card">
+                    <h3 class="form-card-title">Cotizar Evento o Reservación</h3>
+                    <p class="form-card-subtitle">Completa el formulario y nos comunicaremos contigo vía telefónica o WhatsApp para confirmar disponibilidad.</p>
+                    
+                    <form id="reservationForm" class="reservation-form">
+                        <div class="form-group">
+                            <label for="formNombre">Nombre Completo</label>
+                            <input type="text" id="formNombre" name="nombre" required placeholder="Ej. Juan Pérez">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formTelefono">Teléfono (WhatsApp)</label>
+                                <input type="tel" id="formTelefono" name="telefono" required placeholder="Ej. 6671234567">
+                            </div>
+                            <div class="form-group">
+                                <label for="formFecha">Fecha Tentativa</label>
+                                <input type="date" id="formFecha" name="fecha" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formInvitados">Número de Personas</label>
+                                <select id="formInvitados" name="invitados">
+                                    <option value="1-5">De 1 a 5 personas</option>
+                                    <option value="6-10">De 6 a 10 personas</option>
+                                    <option value="11-20">De 11 a 20 personas</option>
+                                    <option value="21-50">De 21 a 50 personas</option>
+                                    <option value="50+">Más de 50 personas (Evento)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="formMotivo">Tipo de Solicitud</label>
+                                <select id="formMotivo" name="motivo">
+                                    <option value="reserva">Desayuno Familiar</option>
+                                    <option value="cumple">Cumpleaños</option>
+                                    <option value="bautizo">Bautizo / Celebración</option>
+                                    <option value="reunion">Reunión de Trabajo</option>
+                                    <option value="otro">Otro Evento</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="formMensaje">Detalles Adicionales</label>
+                            <textarea id="formMensaje" name="mensaje" rows="3" placeholder="Cuéntanos si requieres algún menú especial o tienes dudas adicionales..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block" id="formSubmitBtn">Enviar Solicitud</button>
+                    </form>
+                    
+                    <!-- Form success animation state -->
+                    <div id="formSuccessState" class="form-success-state hidden">
+                        <div class="success-icon-animation">
+                            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                                <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                                <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                            </svg>
+                        </div>
+                        <h3>¡Solicitud Recibida!</h3>
+                        <p>Hemos recibido tus datos correctamente. En breve un integrante de nuestro equipo se comunicará contigo vía WhatsApp al número provisto para coordinar tu visita.</p>
+                        <button id="formResetBtn" class="btn btn-secondary btn-sm mt-3">Enviar otra solicitud</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo text-white">
+                    <span class="logo-icon">🌿</span>
+                    <span class="logo-text">El Huanacaxtle</span>
+                </a>
+                <p class="footer-desc mt-2">Deliciosos desayunos tradicionales con el sazón más campirano de Culiacán, Sinaloa. Cocina a la leña, tortillas hechas a mano y café de olla.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Accesos Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#menu">Nuestro Menú</a></li>
+                    <li><a href="#historia">Nuestra Historia</a></li>
+                    <li><a href="#contacto">Ubicación y Reservas</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h3>Redes Sociales y Enlaces</h3>
+                <div class="social-icons">
+                    <a href="https://maps.app.goo.gl/MVD56pfiSuwYHbHWA" target="_blank" rel="noopener" class="social-link" title="Google Maps">📍 Google Maps</a>
+                    <a href="tel:+526677488585" class="social-link" title="Llamar">📞 Llamar al Restaurante</a>
+                </div>
+                <p class="hosting-note">Sitio web informativo. Hospedado gratuitamente en GitHub Pages.</p>
+            </div>
+        </div>
+        <div class="footer-copyright text-center">
+            <p>&copy; 2026 Restaurant El Huanacaxtle. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
